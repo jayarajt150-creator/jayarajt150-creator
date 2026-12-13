@@ -16,18 +16,16 @@ jobs:
     timeout-minutes: 5
 
     steps:
+      - name: create dist folder
+        run: mkdir -p dist
+
       - name: generate trophy.svg
         uses: ryo-ma/github-profile-trophy@master
         with:
           username: ${{ github.repository_owner }}
           theme: dracula
-          column: 1
-          margin-w: 8
-          margin-h: 8
-          no-frame: false
-          no-bg: false
           token: ${{ secrets.GITHUB_TOKEN }}
-          path: dist/trophy.svg
+          output_path: dist/trophy.svg
 
       - name: push trophy.svg to the output branch
         uses: crazy-max/ghaction-github-pages@v3.1.0
